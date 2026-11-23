@@ -341,14 +341,14 @@ export default function Home() {
           <label className="engine-picker">
             <span>✧</span>
             <select aria-label="AI engine" value={provider} onChange={e => setProvider(e.target.value as Engine)}>
-              <option value="auto">{lang === "ar" ? "تلقائي · سريع" : "Auto · Fast"}</option>
-              <option value="hybrid" disabled={!providerReady("gemini") && !providerReady("groq")}>{lang === "ar" ? "تعاون مجاني بين المحركات" : "Free engine collaboration"}{providerReady("gemini") && providerReady("groq") ? " ✓" : ""}</option>
-              <option value="gemini" disabled={!providerReady("gemini")}>Gemini{providerReady("gemini") ? " ✓" : " · غير مهيأ"}</option>
-              <option value="groq" disabled={!providerReady("groq")}>Groq{providerReady("groq") ? " ✓" : " · غير مهيأ"}</option>
-              <option value="gpt" disabled={!providerReady("openai")}>GPT · المحرك القائد{providerReady("openai") ? " ✓" : " · يتطلب API اختياري"}</option>
-              <option value="gpt_deepseek" disabled={!providerReady("openai") || !providerReady("deepseek")}>GPT يقود + DeepSeek يراجع{providerReady("openai") && providerReady("deepseek") ? " ✓" : " · يتطلب المفتاحين"}</option>
-              <option value="openai_claude" disabled={!providerReady("openai") || !providerReady("claude")}>{lang === "ar" ? "OpenAI + Claude · تعاون مزدوج" : "OpenAI + Claude · Dual collaboration"}{providerReady("openai") && providerReady("claude") ? " ✓" : " · يتطلب المفتاحين"}</option>
-              <option value="deepseek">DeepSeek{providerReady("deepseek") ? " ✓ جاهز" : " · مدمج، بانتظار API"}</option>
+              <option value="auto">{lang === "ar" ? "تلقائي · مجاني أولاً" : "Auto · Free first"}</option>
+              <option value="hybrid" disabled={!providerReady("gemini") && !providerReady("groq")}>{lang === "ar" ? "تعاون مجاني · Gemini + Groq" : "Free collaboration · Gemini + Groq"}{providerReady("gemini") && providerReady("groq") ? " ✓" : " · غير مكتمل"}</option>
+              <option value="gemini" disabled={!providerReady("gemini")}>Gemini · مجاني{providerReady("gemini") ? " ✓ جاهز" : " · غير مهيأ"}</option>
+              <option value="groq" disabled={!providerReady("groq")}>Groq · مجاني حسب الحصة{providerReady("groq") ? " ✓ جاهز" : " · غير مهيأ"}</option>
+              <option value="gpt" disabled={!providerReady("openai")}>OpenAI / GPT · مدفوع{providerReady("openai") ? " ✓ جاهز" : " · يتطلب API"}</option>
+              <option value="gpt_deepseek" disabled={!providerReady("openai") || !providerReady("deepseek")}>GPT + DeepSeek · تعاون{providerReady("openai") && providerReady("deepseek") ? " ✓ جاهز" : " · يتطلب المفتاحين"}</option>
+              <option value="openai_claude" disabled={!providerReady("openai") || !providerReady("claude")}>{lang === "ar" ? "OpenAI + Claude · تعاون مدفوع" : "OpenAI + Claude · Paid collaboration"}{providerReady("openai") && providerReady("claude") ? " ✓ جاهز" : " · يتطلب المفتاحين"}</option>
+              <option value="deepseek" disabled={!providerReady("deepseek")}>DeepSeek · API{providerReady("deepseek") ? " ✓ جاهز" : " · غير مهيأ"}</option>
 
             </select>
           </label>
@@ -410,7 +410,7 @@ export default function Home() {
       </div>}
 
       <section className="status-row" aria-live="polite">
-        <span className="status-label"><i className={status ? "status-dot online" : "status-dot"} />{status ? (lang === "ar" ? readyCount + "/4 خدمات مهيأة" : readyCount + "/4 services configured") : (lang === "ar" ? "جارٍ الفحص…" : "Checking services…")}</span>
+        <span className="status-label"><i className={status ? "status-dot online" : "status-dot"} />{status ? (lang === "ar" ? readyCount + "/5 محركات مهيأة" : readyCount + "/5 engines configured") : (lang === "ar" ? "جارٍ الفحص…" : "Checking engines…")}</span>
         <span className="status-note">{status ? (status.academicSearch ? (lang === "ar" ? "بحث أكاديمي مجاني" : "Free academic search") : (lang === "ar" ? "البحث غير متاح" : "Academic search unavailable")) : (lang === "ar" ? "جارٍ التحقق" : "This may take a moment")}</span>
       </section>
 
