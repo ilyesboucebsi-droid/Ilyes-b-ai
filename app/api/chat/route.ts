@@ -219,15 +219,46 @@ async function askGroq(messages: Msg[]) {
 async function askOpenAI(messages: Msg[]) {
   const key = process.env.OPENAI_API_KEY;
   if (!key) throw new Error("محرك GPT غير مهيأ. أضف OPENAI_API_KEY اختيارياً في إعدادات Vercel.");
-  const response = await fetch("https://api.openai.com/v1/chat/completions", {
-    method: "POST", headers: { "Content-Type": "application/json", Authorization: "Bearer " + key },
-    body: JSON.stringify({ model: process.env.OPENAI_MODEL || "gpt-4.1-mini", messages: [{ role: "system", content: SYSTEM_INSTRUCTION }, ...messages.map(m => ({ role: m.role, content: m.content.slice(0, 12000) }))], max_completion_tokens: 6000 }),
+
+  // OpenAI Responses API: مفصول عن الواجهة الأمامية، مع تعطيل التخزين
+  // هنا لأن ILYES AI سيملك طبقة الذاكرة والتخزين الخاصة به لاحقاً.
+  const response = await fetch("https://api.openai.com/v1/responses", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: "Bearer " + key
+    },
+    body: JSON.stringify({
+      model: process.env.OPENAI_MODEL || "gpt-4.1-mini",
+      instructions: SYSTEM_INSTRUCTION,
+      input: messages.map(m => ({
+        role: m.role,
+        content: m.content.slice(0, 12000)
+      })),
+      max_output_tokens: 6000,
+      store: false
+    }),
     signal: AbortSignal.timeout(60000)
   });
+
   const data = await readJson(response);
-  if (!response.ok) throw new Error(providerError(data, "تعذر الاتصال بمحرك GPT."));
-  const answer = data.choices?.[0]?.message?.content || "";
-  if (!answer.trim()) throw new Error("لم يصل رد نصي من GPT.");
+  if (!response.ok) {
+    throw new Error(providerError(data, "تعذر الاتصال بمحرك GPT عبر Responses API."));
+  }
+
+  const answer =
+    typeof data.output_text === "string"
+      ? data.output_text
+      : Array.isArray(data.output)
+        ? data.output
+            .filter((item: { type?: string }) => item.type === "message")
+            .flatMap((item: { content?: Array<{ type?: string; text?: string }> }) => item.content || [])
+            .filter((item: { type?: string }) => item.type === "output_text")
+            .map((item: { text?: string }) => item.text || "")
+            .join("")
+        : "";
+
+  if (!answer.trim()) throw new Error("لم يصل رد نصي من GPT عبر Responses API.");
   return answer.trim();
 }
 
