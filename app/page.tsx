@@ -101,7 +101,7 @@ export default function Home() {
   function exportConversation() {
     if (!messages.length) return;
     const transcript = messages.map(message => {
-      const speaker = message.role === "user" ? (lang === "ar" ? "أنت" : "You") : "ILYES AI";
+      const speaker = message.role === "user" ? (lang === "ar" ? "أنت" : "You") : "ILYES.B AI";
       return speaker + "\\n" + message.content + (message.collaboration?.contributors?.length ? "\\n" + (lang === "ar" ? "المحركات المساهمة: " : "Contributors: ") + message.collaboration.contributors.join(", ") : "");
     }).join("\\n\\n------------------------------\\n\\n");
     const blob = new Blob([transcript], { type: "text/plain;charset=utf-8" });
@@ -224,7 +224,7 @@ export default function Home() {
       const heading = /^\\s{0,3}#{1,6}\\s+(.+)$/.exec(line);
       return heading ? `<h2>${esc(heading[1])}</h2>` : line ? `<p>${esc(line)}</p>` : "<p>&nbsp;</p>";
     }).join("");
-    printWindow.document.write(`<!doctype html><html lang="${lang}" dir="${lang === "ar" ? "rtl" : "ltr"}"><head><meta charset="utf-8"><title>ILYES AI</title><style>@page{size:A4;margin:20mm}body{font-family:"Simplified Arabic Fixed","Simplified Arabic",serif;margin:0;color:#172033;line-height:1.9;font-size:14pt}h1,h2{font-family:"Simplified Arabic Fixed","Simplified Arabic",serif;font-size:16pt;font-weight:700;margin:1em 0 .45em}h1{margin-top:0}main{overflow-wrap:anywhere}p{font-size:14pt;font-weight:400;margin:0 0 .55em;white-space:pre-wrap}</style></head><body><main>${body}</main><script>window.onload=()=>{window.print()}</script></body></html>`);
+    printWindow.document.write(`<!doctype html><html lang="${lang}" dir="${lang === "ar" ? "rtl" : "ltr"}"><head><meta charset="utf-8"><title>ILYES.B AI</title><style>@page{size:A4;margin:20mm}body{font-family:"Simplified Arabic Fixed","Simplified Arabic",serif;margin:0;color:#172033;line-height:1.9;font-size:14pt}h1,h2{font-family:"Simplified Arabic Fixed","Simplified Arabic",serif;font-size:16pt;font-weight:700;margin:1em 0 .45em}h1{margin-top:0}main{overflow-wrap:anywhere}p{font-size:14pt;font-weight:400;margin:0 0 .55em;white-space:pre-wrap}</style></head><body><main>${body}</main><script>window.onload=()=>{window.print()}</script></body></html>`);
     printWindow.document.close();
   }
 
@@ -334,8 +334,8 @@ export default function Home() {
           <button className="tool-button about-toggle" onClick={() => setAboutOpen(true)}>{lang === "ar" ? "ⓘ نبذة" : "ⓘ About"}</button>
         </div>
         <div className="brand">
-          <div className="brand-mark"><span>IA</span><i>✦</i></div>
-          <div><strong>ILYES <em>AI</em></strong><small>{lang === "ar" ? "معرفة. بحث. إبداع." : "Knowledge. Research. Creativity."}</small></div>
+          <div className="brand-mark"><span>IB</span><i>✦</i></div>
+          <div><strong>ILYES.B <em>AI</em></strong><small>{lang === "ar" ? "معرفة. بحث. إبداع." : "Knowledge. Research. Creativity."}</small></div>
         </div>
         <div className="toolbar">
           <label className="engine-picker">
@@ -366,11 +366,11 @@ export default function Home() {
       {aboutOpen && <div className="about-backdrop" role="presentation" onMouseDown={e => { if (e.target === e.currentTarget) setAboutOpen(false); }}>
         <section className="about-modal glass" role="dialog" aria-modal="true" aria-labelledby="about-title">
           <div className="about-modal-header">
-            <div><span className="eyebrow">ILYES AI · PLATFORM GUIDE</span><h2 id="about-title">{lang === "ar" ? "نبذة عن المنصة" : "About the platform"}</h2></div>
+            <div><span className="eyebrow">ILYES.B AI · PLATFORM GUIDE</span><h2 id="about-title">{lang === "ar" ? "نبذة عن المنصة" : "About the platform"}</h2></div>
             <button className="close-button" onClick={() => setAboutOpen(false)} aria-label={lang === "ar" ? "إغلاق" : "Close"}>×</button>
           </div>
           {lang === "ar" ? <>
-            <p className="about-intro">مرحباً بك في ILYES AI. هذه المنصة مساحة موحدة تساعدك على السؤال والكتابة والتعلّم والبحث الأكاديمي. يمكنك استخدامها مباشرة دون خبرة تقنية؛ اختر الطريقة المناسبة من الدليل التالي.</p>
+            <p className="about-intro">مرحباً بك في ILYES.B AI. هذه المنصة مساحة موحدة تساعدك على السؤال والكتابة والتعلّم والبحث الأكاديمي. يمكنك استخدامها مباشرة دون خبرة تقنية؛ اختر الطريقة المناسبة من الدليل التالي.</p>
             <div className="about-section"><h3>كيف تبدأ؟</h3><ol><li><b>للمحادثة:</b> اكتب سؤالك في مربع الكتابة أسفل الصفحة، ثم اضغط زر الإرسال. اختر محركاً أو اترك الاختيار على «تلقائي».</li><li><b>للصور:</b> اضغط رمز الصورة وأرفق صورة واضحة، ثم اكتب ما تريد فهمه أو استخراجه منها.</li><li><b>للصوت:</b> اضغط رمز الميكروفون واسمح للمتصفح باستخدامه، ثم تحدث بوضوح.</li><li><b>للبحث العلمي:</b> افتح «بحث أكاديمي»، واكتب سؤالاً بحثياً محدداً، ثم اضغط «ابحث عن دراسات».</li></ol></div>
             <div className="about-section">
               <h3>أولاً: محركات الذكاء الاصطناعي</h3>
@@ -398,13 +398,13 @@ export default function Home() {
               <p>إذا تعذر التحليل عبر المحركات المجانية، فقد تظل الدراسات ظاهرة مع رسالة توضّح تعذر التحليل. وإذا لم تظهر دراسات، جرّب كلمات مفتاحية أكثر تحديداً. تحقق دائماً من بيانات الدراسة ونصها الكامل قبل الاستشهاد بها في بحث جامعي.</p>
             </div>
             <div className="about-note"><b>الخلاصة:</b> للمحادثة اكتب سؤالك في مربع الكتابة. وللعثور على مصادر علمية اختر Semantic Scholar وOpenAlex منفردين أو معاً؛ تجمع المنصة النتائج وتحاول إزالة المكرر، ثم يحلل Gemini أو Groq المعلومات المتاحة، وتبقى مراجعة المصادر الأصلية مسؤولية الباحث.</div>
-            <div className="about-section"><h3>الملكية الفكرية والعلامات التجارية</h3><p>اسم ILYES AI وشعارها وتصميم واجهتها والبرمجيات والمحتوى الأصلي الذي أُنشئ خصيصاً لها عناصر مخصصة للمنصة، وتُحفظ الحقوق المتعلقة بها لصاحب المنصة وفق التشريعات المعمول بها. لا يجوز نسخها أو إعادة نشرها أو استغلالها تجارياً دون إذن مسبق، إلا في الحدود التي يسمح بها القانون.</p><p>أسماء Gemini وGroq وSemantic Scholar وOpenAlex وشعاراتها وعلاماتها التجارية تعود إلى أصحابها، ويقتصر ذكرها هنا على التعريف بالخدمات المستخدمة، ولا يعني ذلك وجود شراكة أو اعتماد رسمي ما لم يُعلن خلاف ذلك. وتخضع الخدمات الخارجية لشروطها وسياساتها الخاصة.</p><p>يحتفظ المستخدم بحقوقه في المحتوى الذي يقدمه، ويظل مسؤولاً عن امتلاكه حق استخدامه وعن احترام حقوق المؤلف والخصوصية عند رفع النصوص أو الصور أو الوثائق. وينبغي مراجعة شروط مزودي الخدمات بشأن مخرجات الذكاء الاصطناعي قبل استخدامها أو نشرها.</p><p><b>© 2026 ILYES AI — جميع الحقوق محفوظة.</b></p></div>
+            <div className="about-section"><h3>الملكية الفكرية والعلامات التجارية</h3><p>اسم ILYES.B AI وشعارها وتصميم واجهتها والبرمجيات والمحتوى الأصلي الذي أُنشئ خصيصاً لها عناصر مخصصة للمنصة، وتُحفظ الحقوق المتعلقة بها لصاحب المنصة وفق التشريعات المعمول بها. لا يجوز نسخها أو إعادة نشرها أو استغلالها تجارياً دون إذن مسبق، إلا في الحدود التي يسمح بها القانون.</p><p>أسماء Gemini وGroq وSemantic Scholar وOpenAlex وشعاراتها وعلاماتها التجارية تعود إلى أصحابها، ويقتصر ذكرها هنا على التعريف بالخدمات المستخدمة، ولا يعني ذلك وجود شراكة أو اعتماد رسمي ما لم يُعلن خلاف ذلك. وتخضع الخدمات الخارجية لشروطها وسياساتها الخاصة.</p><p>يحتفظ المستخدم بحقوقه في المحتوى الذي يقدمه، ويظل مسؤولاً عن امتلاكه حق استخدامه وعن احترام حقوق المؤلف والخصوصية عند رفع النصوص أو الصور أو الوثائق. وينبغي مراجعة شروط مزودي الخدمات بشأن مخرجات الذكاء الاصطناعي قبل استخدامها أو نشرها.</p><p><b>© 2026 ILYES.B AI — جميع الحقوق محفوظة.</b></p></div>
           </> : <>
-            <p className="about-intro">Welcome to ILYES AI. Use this workspace to ask questions, write, learn and discover academic research. No technical experience is required.</p><div className="about-section"><h3>How to get started</h3><ol><li><b>Chat:</b> Type your question in the box at the bottom and send it. Choose an engine or leave Auto selected.</li><li><b>Images:</b> Use the image icon to attach a clear picture and describe what you want to understand.</li><li><b>Voice:</b> Tap the microphone and allow browser access.</li><li><b>Academic research:</b> Open Academic Search, enter a focused research question and submit it.</li></ol></div>
+            <p className="about-intro">Welcome to ILYES.B AI. Use this workspace to ask questions, write, learn and discover academic research. No technical experience is required.</p><div className="about-section"><h3>How to get started</h3><ol><li><b>Chat:</b> Type your question in the box at the bottom and send it. Choose an engine or leave Auto selected.</li><li><b>Images:</b> Use the image icon to attach a clear picture and describe what you want to understand.</li><li><b>Voice:</b> Tap the microphone and allow browser access.</li><li><b>Academic research:</b> Open Academic Search, enter a focused research question and submit it.</li></ol></div>
             <div className="about-section"><h3>1. AI engines</h3><p>The default Auto and collaboration modes use Gemini and Groq. GPT can be selected as the lead model only when OPENAI_API_KEY is configured; GPT + DeepSeek explicitly runs DeepSeek as a reviewer and GPT as final synthesizer. These optional APIs may incur charges and are never called by Auto mode. Do not add keys unless you accept the providers’ pricing.</p></div>
             <div className="about-section"><h3>2. Academic search and engine merging</h3><p>The platform searches two open academic sources: <b>Semantic Scholar</b> for papers, authors and citations, and <b>OpenAlex</b> for scholarly works and researchers. Select either source or both. The platform combines results, attempts to remove duplicates and labels each paper with its source. Gemini or Groq then analyzes the available metadata and abstracts. A provider may fail while the search results still appear. Auto uses Gemini then Groq. This does not mean every full paper was read; verify original sources before citing them.</p></div>
             <div className="about-section"><h3>3. Where results appear</h3><ol><li>Open Academic Search from the top bar or the Search button beside the composer.</li><li>Enter a focused research question and submit it.</li><li>Gemini or Groq analysis appears above the results when available.</li><li>Research papers appear as cards below, with a link to each paper when available.</li></ol><p>If the selected AI analysis fails, paper results may still appear with an explanatory message. DeepSeek requires its own optional API configuration; the free Auto path remains Gemini then Groq. Always verify the paper and its full text before citing it.</p></div>
-            <div className="about-note"><b>In short:</b> Use the chat box for questions. In Academic Search, select Semantic Scholar and OpenAlex individually or together. Their results are merged and deduplicated where possible, then Gemini or Groq analyzes the available information. Always verify original sources.</div><div className="about-section"><h3>Intellectual property and trademarks</h3><p>The ILYES AI name, logo, interface design, original software and platform-created content are dedicated platform elements. Rights in these materials are reserved to the platform owner under applicable law. Copying, republishing or commercial exploitation requires prior permission, except where permitted by law.</p><p>Gemini, Groq, DeepSeek, Semantic Scholar and OpenAlex names and marks belong to their respective owners. Their mention identifies third-party services and does not imply partnership or endorsement unless expressly stated. Third-party services remain subject to their own terms and policies.</p><p>Users retain rights in content they submit and are responsible for having permission to use it and for respecting copyright and privacy when uploading materials. Check provider terms before using or publishing AI-generated output.</p><p><b>© 2026 ILYES AI — All rights reserved.</b></p></div>
+            <div className="about-note"><b>In short:</b> Use the chat box for questions. In Academic Search, select Semantic Scholar and OpenAlex individually or together. Their results are merged and deduplicated where possible, then Gemini or Groq analyzes the available information. Always verify original sources.</div><div className="about-section"><h3>Intellectual property and trademarks</h3><p>The ILYES.B AI name, logo, interface design, original software and platform-created content are dedicated platform elements. Rights in these materials are reserved to the platform owner under applicable law. Copying, republishing or commercial exploitation requires prior permission, except where permitted by law.</p><p>Gemini, Groq, DeepSeek, Semantic Scholar and OpenAlex names and marks belong to their respective owners. Their mention identifies third-party services and does not imply partnership or endorsement unless expressly stated. Third-party services remain subject to their own terms and policies.</p><p>Users retain rights in content they submit and are responsible for having permission to use it and for respecting copyright and privacy when uploading materials. Check provider terms before using or publishing AI-generated output.</p><p><b>© 2026 ILYES.B AI — All rights reserved.</b></p></div>
           </>}
         </section>
       </div>}
@@ -458,11 +458,11 @@ export default function Home() {
       <section className={"conversation-area " + (messages.length ? "has-messages" : "")}>
         {messages.length === 0 ? <div className="welcome">
           <span className="eyebrow">{lang === "ar" ? "ذكاء متعدد المحركات" : "MULTI-ENGINE INTELLIGENCE"}</span>
-          <h1>{lang === "ar" ? <>أهلاً بك في <span>ILYES AI</span></> : <>Welcome to <span>ILYES AI</span></>}</h1>
+          <h1>{lang === "ar" ? <>أهلاً بك في <span>ILYES.B AI</span></> : <>Welcome to <span>ILYES.B AI</span></>}</h1>
           <p className="welcome-copy">{lang === "ar" ? "اسأل واكتب وابحث، في مساحة واحدة." : "Ask, write and research in one place."}</p>
 
 </div> : <div className="messages-list">{messages.map((m, i) => <article key={i} className={"message-card " + m.role}>
-          <div className="message-heading"><div className="message-avatar">{m.role === "user" ? "أ" : "✦"}</div><div><b>{m.role === "user" ? (lang === "ar" ? "أنت" : "You") : "ILYES AI"}</b>{m.role === "assistant" && m.engine && <small>{ENGINE_LABELS[m.engine] || m.engine}</small>}{m.role === "assistant" && m.collaboration?.used && <small>{lang === "ar" ? "ساهمت في الإجابة: " : "Contributed: "}{m.collaboration.contributors.join(" + ")}</small>}</div></div>
+          <div className="message-heading"><div className="message-avatar">{m.role === "user" ? "أ" : "✦"}</div><div><b>{m.role === "user" ? (lang === "ar" ? "أنت" : "You") : "ILYES.B AI"}</b>{m.role === "assistant" && m.engine && <small>{ENGINE_LABELS[m.engine] || m.engine}</small>}{m.role === "assistant" && m.collaboration?.used && <small>{lang === "ar" ? "ساهمت في الإجابة: " : "Contributed: "}{m.collaboration.contributors.join(" + ")}</small>}</div></div>
           {m.images?.map((src, imageIndex) => <img key={imageIndex} className="message-image" src={src} alt={lang === "ar" ? "الصورة المرفقة" : "Attached image"} />)}
           {m.content && <div className="message-content">{renderMessageContent(m.content)}</div>}
           {m.content && !/[\u0600-\u06FF]/.test(m.content) && <div className="message-translation-actions"><button type="button" onClick={() => translateMessage(i, m.content)} disabled={translationBusy !== null}>{translationBusy === i ? "جارٍ الترجمة…" : translations[i] ? "إعادة الترجمة" : "ترجمة إلى العربية"}</button></div>}
@@ -504,7 +504,7 @@ export default function Home() {
         {imageError && <div className="inline-error">{imageError}</div>}
         <div className="composer-hint"><span>{lang === "ar" ? "Enter لسطر جديد · Ctrl + Enter للإرسال" : "Enter to send · Shift + Enter for a new line"}</span><span>{lang === "ar" ? "تحقّق من المعلومات المهمة." : "Verify important information."}</span></div>
       </div>
-      <footer className="site-footer"><span>© 2026 ILYES AI</span><i>•</i>{lang === "ar" ? "جميع الحقوق محفوظة." : "All rights reserved."}</footer>
+      <footer className="site-footer"><span>© 2026 ILYES.B AI</span><i>•</i>{lang === "ar" ? "جميع الحقوق محفوظة." : "All rights reserved."}</footer>
     </main>
   );
 }
